@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package logagg.v1;
+
+option go_package = "github.com/smitlila/logagg/proto/pb";
+
+import "google/protobuf/timestamp.proto";
+
+// LogIngestion accepts log entries from producers.
+service LogIngestion {
+  rpc IngestLog(IngestLogRequest) returns (IngestLogResponse);
+  rpc IngestStream(stream IngestLogRequest) returns (IngestStreamResponse);
+}
+
+message IngestLogRequest {
+  google.protobuf.Timestamp timestamp = 1;
+  string severity                     = 2;
+  string service                      = 3;
+  string message                      = 4;
+  map<string, string> fields          = 5;
+}
+
+message IngestLogResponse {
+  string id     = 1;
+  bool   ok     = 2;
+  string error  = 3;
+}
+
+message IngestStreamResponse {
+  uint64 accepted = 1;
+  uint64 rejected = 2;
+}

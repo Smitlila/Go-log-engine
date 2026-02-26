@@ -1,0 +1,15 @@
+# Claude Code local settings
+.claude/
+
+# Compiled binaries
+bin/
+
+# Runtime data directories
+data/
+
+# Go build cache
+*.test
+*.out
+
+# OS
+.DS_Store

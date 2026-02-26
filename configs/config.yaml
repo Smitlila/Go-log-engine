@@ -1,0 +1,16 @@
+# logagg server configuration
+http_addr: ":8080"
+grpc_addr: ":9090"
+
+# Data directories
+data_dir: "./data/segments"
+wal_dir:  "./data/wal"
+
+# Retention: how long to keep segments before deletion (Go duration string)
+retention_ttl: "168h"   # 7 days
+
+# Flush: write a new segment file when the in-memory buffer reaches this size
+flush_threshold: 1000
+
+# WebSocket live-tail endpoint (relative to http_addr)
+ws_path: "/api/v1/tail"

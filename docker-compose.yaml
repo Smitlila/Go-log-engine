@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  logagg:
+    build: .
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    volumes:
+      - logagg-data:/logagg/data
+    environment:
+      CONFIG_PATH: /logagg/configs/config.yaml
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  log-generator-1:
+    image: curlimages/curl:latest
+    depends_on:
+      logagg:
+        condition: service_healthy
+    environment:
+      LOGAGG_SERVER: http://logagg:8080
+      INTERVAL: "0.5"
+    volumes:
+      - ./scripts/generate_logs.sh:/generate_logs.sh
+    entrypoint: ["/bin/sh", "/generate_logs.sh"]
+    restart: unless-stopped
+
+  log-generator-2:
+    image: curlimages/curl:latest
+    depends_on:
+      logagg:
+        condition: service_healthy
+    environment:
+      LOGAGG_SERVER: http://logagg:8080
+      INTERVAL: "0.3"
+    volumes:
+      - ./scripts/generate_logs.sh:/generate_logs.sh
+    entrypoint: ["/bin/sh", "/generate_logs.sh"]
+    restart: unless-stopped
+
+volumes:
+  logagg-data:

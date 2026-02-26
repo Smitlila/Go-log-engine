@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>logagg — dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>logagg</h1>
+    <span id="ws-status" class="badge disconnected">disconnected</span>
+  </header>
+
+  <main>
+    <!-- Search panel -->
+    <section class="search-panel">
+      <form id="search-form">
+        <input type="text"  id="q"        placeholder="search query…" />
+        <input type="text"  id="service"  placeholder="service" />
+        <select id="severity">
+          <option value="">all severities</option>
+          <option value="DEBUG">DEBUG</option>
+          <option value="INFO">INFO</option>
+          <option value="WARN">WARN</option>
+          <option value="ERROR">ERROR</option>
+          <option value="FATAL">FATAL</option>
+        </select>
+        <input type="datetime-local" id="from" />
+        <input type="datetime-local" id="to" />
+        <button type="submit">Search</button>
+        <button type="button" id="clear-btn">Clear</button>
+      </form>
+    </section>
+
+    <!-- Live tail controls -->
+    <section class="tail-controls">
+      <button id="tail-btn">Start live tail</button>
+      <label>
+        <input type="checkbox" id="tail-pause" /> Pause
+      </label>
+    </section>
+
+    <!-- Log table -->
+    <section class="log-table-wrap">
+      <table id="log-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Sev</th>
+            <th>Service</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody id="log-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
